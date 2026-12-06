@@ -5,7 +5,7 @@
   "cat": "incense",
   "p": 10.5,
   "c": 15.0,
-  "stock": 315,
+  "stock": 307,
   "img": [
    [
     "/images/64E180DA-507C-4D7B-B3CC-C88DBEA7FD67.png",
@@ -73,7 +73,7 @@
   "cat": "incense",
   "p": 10.5,
   "c": 15.0,
-  "stock": 20,
+  "stock": 19,
   "img": [
    [
     "/images/6646504E-CD85-4C2F-BCB0-9BAC02A5BCED.png",
@@ -383,7 +383,7 @@
   "cat": "inti",
   "p": 20.95,
   "c": 29.95,
-  "stock": 1,
+  "stock": 0,
   "x": "holder",
   "size": "Approx. 4.5 × 4.5 cm",
   "img": [
