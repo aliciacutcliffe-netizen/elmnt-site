@@ -94,7 +94,7 @@ def page(title, body, desc="", path="/", noindex=False, current=""):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{SITE['url']}{path}">
 <meta property="og:site_name" content="{SITE['name']}">
-<meta name="theme-color" content="#1c1511">
+<meta name="theme-color" content="#ffffff">
 {robots}
 <link rel="icon" href="{img(SITE['logo'], 64)}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
