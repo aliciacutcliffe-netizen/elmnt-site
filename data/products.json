@@ -101,6 +101,7 @@
  },
  {
   "h": "palo-santo-bracelet-8mm",
+  "hide": true,
   "t": "Palo Santo Bead Bracelet – 8mm",
   "cat": "jewellery",
   "p": 20.0,
@@ -227,6 +228,7 @@
  },
  {
   "h": "mookaite-jasper-bracelet",
+  "hide": true,
   "t": "Mookaite Jasper Bracelet",
   "cat": "jewellery",
   "p": 24.99,
@@ -245,6 +247,7 @@
  },
  {
   "h": "inti-picture-jasper-resin-cross-bracelet",
+  "hide": true,
   "t": "INTI Picture Jasper + Orange Resin Cross Bracelet",
   "cat": "jewellery",
   "p": 26.95,
@@ -263,6 +266,7 @@
  },
  {
   "h": "inti-picture-jasper-cream-resin-cross-bracelet",
+  "hide": true,
   "t": "INTI Picture Jasper + Cream Resin Cross Bracelet",
   "cat": "jewellery",
   "p": 26.95,
@@ -281,6 +285,7 @@
  },
  {
   "h": "inti-amazonite-turquoise-resin-cross-bracelet",
+  "hide": true,
   "t": "INTI Amazonite + Turquoise Resin Cross Bracelet",
   "cat": "jewellery",
   "p": 26.95,

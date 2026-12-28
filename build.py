@@ -178,7 +178,7 @@ def product_page(p):
         stock_note = f"Only {n} left"
     else:
         stock_note = "In stock · ships from Sydney in 1–3 business days"
-    related = [q for q in PRODUCTS if q["cat"] == p["cat"] and q["h"] != p["h"] and q.get("stock", 0) > 0][:4]
+    related = [q for q in PRODUCTS if q["cat"] == p["cat"] and q["h"] != p["h"] and q.get("stock", 0) > 0 and not q.get("hide")][:4]
     rel = ""
     if related:
         rel = f'<section class="section"><h2>More {esc(CATS[p["cat"]])}</h2><div class="grid">{"".join(card(q) for q in related)}</div></section>'
@@ -215,7 +215,8 @@ def product_page(p):
 def shop_page():
     chips = '<button class="chip" type="button" data-filter="" aria-pressed="true">All</button>' + "".join(
         f'<button class="chip" type="button" data-filter="{k}" aria-pressed="false">{esc(v)}</button>' for k, v in SITE["categories"])
-    in_stock = sorted(PRODUCTS, key=lambda p: p.get("stock", 0) <= 0)
+    # "hide": true in data/products.json keeps a product's own page but leaves it off the shop page
+    in_stock = sorted((p for p in PRODUCTS if not p.get("hide")), key=lambda p: p.get("stock", 0) <= 0)
     body = f"""<div class="wrap section">
 <h1>Shop</h1>
 {f'<p class="shopnote">{SALE_PCT}% off everything while stocks last. Sale prices are shown below and applied automatically.</p>' if SALE_PCT else ""}
