@@ -15,6 +15,24 @@
   to = "/pages/links/"
   status = 301
 
+# Pages taken down Dec 2026 (kept in archive/ and studio/). Temporary redirects, so they can come back.
+[[redirects]]
+  from = "/pages/meditations/*"
+  to = "/"
+  status = 302
+[[redirects]]
+  from = "/pages/create/*"
+  to = "/"
+  status = 302
+[[redirects]]
+  from = "/pages/about/*"
+  to = "/pages/palo-santo/"
+  status = 302
+[[redirects]]
+  from = "/studio/*"
+  to = "/"
+  status = 302
+
 # Old Shopify addresses → new pages, so Google links and old posts keep working
 # Shopify product links inside a collection, e.g. /collections/all/products/palo-santo-incense
 [[redirects]]
@@ -130,11 +148,11 @@
   status = 301
 [[redirects]]
   from = "/pages/palo-santo-wholesale"
-  to = "/pages/contact/"
+  to = "/wholesale/"
   status = 301
 [[redirects]]
   from = "/pages/stockist"
-  to = "/shop/"
+  to = "/wholesale/"
   status = 301
 [[redirects]]
   from = "/pages/element-quiz"

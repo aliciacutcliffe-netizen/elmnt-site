@@ -72,14 +72,12 @@ def stock_label(p):
 
 def page(title, body, desc="", path="/", noindex=False, current=""):
     full_title = title if title.startswith(SITE["name"]) else f"{title} | {SITE['name']}"
-    nav = [("/", "Home"), ("/shop/", "Shop"), ("/pages/meditations/", "Meditate"),
-           ("/pages/reconnect/", "Reconnect"), ("/pages/create/", "Create"), ("/pages/about/", "About")]
+    nav = [("/shop/", "Shop"), ("/wholesale/", "Wholesale")]
     nav_html = "".join(
         f'<a href="{h}"{" aria-current=page" if current == h else ""}>{t}</a>' for h, t in nav
     )
-    foot_links = [("/shop/", "Shop"), ("/pages/palo-santo/", "Palo Santo"), ("/pages/shipping/", "Shipping"), ("/pages/returns/", "Returns"),
+    foot_links = [("/shop/", "Shop"), ("/wholesale/", "Wholesale"), ("/pages/palo-santo/", "Our story"), ("/pages/shipping/", "Shipping"), ("/pages/returns/", "Returns"),
                   ("/pages/faq/", "FAQ"), ("/pages/contact/", "Contact")]
-    foot_links += [(u, n) for n, u in SITE["socials"]]
     foot_html = "".join(f'<a href="{h}">{t}</a>' for h, t in foot_links)
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     return f"""<!DOCTYPE html>
@@ -98,7 +96,7 @@ def page(title, body, desc="", path="/", noindex=False, current=""):
 {robots}
 <link rel="icon" href="{img(SITE['logo'], 64)}">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <link rel="stylesheet" href="/style.css">
 {GA}
 </head>
@@ -106,7 +104,7 @@ def page(title, body, desc="", path="/", noindex=False, current=""):
 <a class="skip" href="#main">Skip to content</a>
 {f'<a class="saleband" href="/shop/">{esc(SALE["banner"])}</a>' if SALE_PCT else ""}
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><img src="{img(SITE['logo'], 96)}" alt=""><span>ELMNT EARTH</span></a>
+<a class="brand" href="/">ELMNT EARTH</a>
 <nav class="nav" aria-label="Main">{nav_html}</nav>
 <button class="cartbtn" type="button" data-open-cart aria-label="Open cart">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -116,7 +114,6 @@ def page(title, body, desc="", path="/", noindex=False, current=""):
 {body}
 </main>
 <footer class="foot"><div class="wrap">
-<p class="motto">Meditation · Energy · Creation</p>
 <div class="cols">{foot_html}</div>
 <p>© ELMNT Earth · Sydney, Australia · <a href="mailto:{SITE['email']}">{SITE['email']}</a></p>
 </div></footer>
@@ -226,58 +223,79 @@ def shop_page():
 <div class="grid" data-grid>{"".join(card(p) for p in in_stock)}</div>
 </div>"""
     return page("Shop Palo Santo, Incense & INTI Art", body,
-                "Shop ethically sourced Palo Santo incense from Peru, Aura Mist, Palo Santo jewellery and one-of-one INTI art.", "/shop/", current="/shop/")
+                "Shop Palo Santo incense hand pressed in Peru, Aura Mist, Palo Santo jewellery and one-of-one INTI art.", "/shop/", current="/shop/")
+
+
+def palo_santo_range():
+    return [p for p in PRODUCTS if p["cat"] in ("incense", "mist")]
+
+
+STORY = """<section class="band"><div class="wrap">
+<h2>Only from trees that have already fallen.</h2>
+<p>Our Palo Santo is gathered in the dry forests of Piura and hand pressed in Huanchaco, on Peru's northern coast. No living trees are cut down.</p>
+<a href="/pages/palo-santo/">Read our story</a>
+</div></section>"""
 
 
 def home_page():
-    by_cat = lambda c: [p for p in PRODUCTS if p["cat"] == c and p.get("stock", 0) > 0]
-    cat_img = {c: next((p["img"][0][0] for p in PRODUCTS if p["cat"] == c), "") for c in CATS}
-    cats = "".join(
-        f'<a class="cat" href="/shop/#{k}" style="background-image:url(\'{img(cat_img[k], 500)}\')"><span>{esc(v)}</span></a>'
-        for k, v in SITE["categories"])
-    featured = (by_cat("incense") + by_cat("mist") + by_cat("jewellery"))[:8]
-    inti = by_cat("inti")[:4]
-    offerings = [
-        ("meditate", "/pages/meditations/", "Meditate", "Stillness", "Free guided breathing meditations, a new one every week."),
-        ("reconnect", "/pages/reconnect/", "Reconnect", "Connection", "Reiki and energy sessions, booked around a calm, unhurried pace."),
-        ("create", "/pages/create/", "Create", "Expression", "Websites and back-end setup for small businesses, without the overwhelm."),
-    ]
-    tiles = "".join(
-        f'<a class="offer {k}" href="{h}"><p class="eyebrow">{esc(sub)}</p><h3>{esc(t)}</h3><p>{esc(d)}</p><span class="more">Explore</span></a>'
-        for k, h, t, sub, d in offerings)
-    sale_head = f"{SALE_PCT}% off sitewide" if SALE_PCT else "Shop"
-    body = f"""<section class="hero"><div class="wrap">
-<img class="logo" src="{img(SITE['logo'], 200)}" alt="ELMNT Earth">
-<p class="eyebrow">ELMNT EARTH</p>
-<h1>A space to reconnect, create and simply be.</h1>
-<p class="pillars">Meditation · Energy · Creation</p>
-<div class="ctas"><a class="btn" href="/shop/">{"Shop the " + str(SALE_PCT) + "% off sale" if SALE_PCT else "Shop now"}</a><a class="btn ghost" href="/pages/about/">Our new direction</a></div>
+    hero = PRODUCTS[0]["img"][0]
+    featured = [p for p in palo_santo_range() if p.get("stock", 0) > 0][:4]
+    body = f"""<section class="lead-in"><div class="wrap">
+<div class="words">
+<h1>Palo Santo, hand pressed in Peru.</h1>
+<p>Incense made only from naturally fallen trees. For your home, or for your shelves.</p>
+<div class="ctas"><a class="btn" href="/shop/">Shop</a><a class="btn ghost" href="/wholesale/">Wholesale</a></div>
+</div>
+<img src="{img(hero[0], 1100)}" alt="{esc(hero[1])}" width="1086" height="1086" fetchpriority="high">
 </div></section>
 <section class="section"><div class="wrap">
-<div class="section-head"><h2>{sale_head}</h2><a href="/shop/">Shop all</a></div>
-<p class="sub">Palo Santo incense, Aura Mist and jewellery, while stocks last.</p>
+<div class="section-head"><h2>Shop</h2><a href="/shop/">View all</a></div>
 <div class="grid">{"".join(card(p) for p in featured)}</div>
-<p style="text-align:center;margin-top:24px"><a class="btn" href="/shop/">Shop everything</a></p>
 </div></section>
-<section class="section"><div class="wrap"><div class="cats">{cats}</div></div></section>
-<section class="section"><div class="wrap">
-<p class="eyebrow">ELMNT EARTH is evolving</p>
-<h2 style="margin-top:0">A creative and wellbeing studio</h2>
-<div class="offers">{tiles}</div>
-</div></section>
-<section class="section"><div class="wrap">
-<div class="section-head"><h2>INTI · one-of-one art</h2><a href="/shop/#inti">View all</a></div>
-<div class="grid">{"".join(card(p) for p in inti)}</div>
-</div></section>
-<section class="section"><div class="wrap story">
-<img src="{img(PRODUCTS[0]['img'][-1][0], 900)}" alt="Palo Santo incense burning in a handmade holder" loading="lazy">
-<div class="panel"><p class="eyebrow">Break · Burn · Breathe</p><h2 style="margin-top:0">Naturally fallen. Hand pressed.</h2>
-<p>Our Palo Santo is gathered only from naturally fallen wood in the dry forests of Piura, then milled and pressed by hand in Huanchaco, on Peru's northern coast.</p>
-<a class="btn ghost" href="/pages/palo-santo/">Read the story</a></div>
+{STORY}
+<section class="section stock-cta"><div class="wrap">
+<h2>Stock ELMNT Earth in your shop</h2>
+<p>Tell us about your shop and we'll send you the price list.</p>
+<a class="btn" href="/wholesale/#enquire">Request wholesale pricing</a>
 </div></section>"""
-    return page(f"{SITE['name']} | Meditation · Energy · Creation", body,
-                "ELMNT Earth is a creative and wellbeing studio: free guided meditations, Reiki and website creation, plus ethically sourced Palo Santo from Peru, now " + str(SALE_PCT) + "% off while stock lasts." if SALE_PCT else
-                "ELMNT Earth is a creative and wellbeing studio: free guided meditations, Reiki and website creation, plus ethically sourced Palo Santo from Peru.", "/", current="/")
+    return page(f"{SITE['name']} | Palo Santo from Peru", body,
+                "Palo Santo incense hand pressed in Huanchaco, Peru, made only from naturally fallen trees. Shop online, or stock ELMNT Earth in your shop.", "/", current="/")
+
+
+def wholesale_page():
+    tiles = "".join(
+        f'<div class="tile"><img src="{img(p["img"][0][0], 700)}" alt="{esc(p["img"][0][1])}" loading="lazy" width="700" height="700"><h3>{esc(p["t"].removesuffix(" Incense") if p["t"] != "Palo Santo Incense" else p["t"])}</h3></div>'
+        for p in palo_santo_range())
+    body = f"""<section class="lead-in centred"><div class="wrap">
+<div class="words">
+<h1>Palo Santo for your shelves.</h1>
+<p>Hand pressed incense from Peru, and an aura mist to sit beside it.</p>
+<div class="ctas"><a class="btn" href="#enquire">Request wholesale pricing</a></div>
+</div>
+</div></section>
+<section class="section"><div class="wrap">
+<h2 class="plain">The range</h2>
+<div class="tiles">{tiles}</div>
+</div></section>
+{STORY}
+<section class="section" id="enquire"><div class="wrap enquire">
+<div>
+<h2>Become a stockist</h2>
+<p>Tell us about your shop and we'll send you the price list and what's in stock.</p>
+</div>
+<form class="form" name="wholesale" method="POST" action="/pages/thanks/" data-netlify="true" netlify-honeypot="company-url">
+<input type="hidden" name="form-name" value="wholesale">
+<p class="hp"><label>Leave blank <input name="company-url" tabindex="-1" autocomplete="off"></label></p>
+<label>Shop name<input name="shop" required autocomplete="organization"></label>
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Website or Instagram<input name="link"></label>
+<label>Anything else? (optional)<textarea name="message" rows="3"></textarea></label>
+<button class="btn" type="submit">Request wholesale pricing</button>
+</form>
+</div></section>"""
+    return page("Wholesale", body,
+                "Stock ELMNT Earth: Palo Santo incense hand pressed in Peru, and Palo Santo Aura Mist. Request the wholesale price list.", "/wholesale/", current="/wholesale/")
 
 
 def content_page(f):
@@ -326,10 +344,10 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT)
-    # ELMNT Studio: standalone site served at /studio/ (can move to its own domain later)
-    shutil.copytree(ROOT / "studio", OUT / "studio")
+    # ELMNT Studio (studio/) and the pages in archive/ are kept here but are no longer published.
     write("/", home_page())
     write("/shop/", shop_page())
+    write("/wholesale/", wholesale_page())
     for p in PRODUCTS:
         write(f"/products/{p['h']}/", product_page(p))
     pages = []
@@ -344,7 +362,7 @@ def main():
     catalog = {p["h"]: {"t": p["t"], "p": p["p"], "s": p.get("stock", 0), "i": img(p["img"][0][0], 200)} for p in PRODUCTS}
     (OUT / "catalog.json").write_text(json.dumps(catalog, separators=(",", ":")))
 
-    urls = ["/", "/shop/"] + [f"/products/{p['h']}/" for p in PRODUCTS] + [u for u in pages if "thanks" not in u]
+    urls = ["/", "/shop/", "/wholesale/"] + [f"/products/{p['h']}/" for p in PRODUCTS] + [u for u in pages if "thanks" not in u]
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{SITE['url']}{u}</loc></url>" for u in urls) + "</urlset>\n")
