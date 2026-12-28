@@ -223,7 +223,7 @@ def shop_page():
 <div class="grid" data-grid>{"".join(card(p) for p in in_stock)}</div>
 </div>"""
     return page("Shop Palo Santo, Incense & INTI Art", body,
-                "Shop Palo Santo incense hand pressed in Peru, Aura Mist, Palo Santo jewellery and one-of-one INTI art.", "/shop/", current="/shop/")
+                "Shop Palo Santo incense hand pressed in Peru, Palo Santo Spray, Palo Santo jewellery and one-of-one INTI art.", "/shop/", current="/shop/")
 
 
 def palo_santo_range():
@@ -269,7 +269,7 @@ def wholesale_page():
     body = f"""<section class="lead-in centred"><div class="wrap">
 <div class="words">
 <h1>Palo Santo for your shelves.</h1>
-<p>Hand pressed incense from Peru, and an aura mist to sit beside it.</p>
+<p>Hand pressed incense from Peru, and a Palo Santo spray to match.</p>
 <div class="ctas"><a class="btn" href="#enquire">Request wholesale pricing</a></div>
 </div>
 </div></section>
@@ -295,7 +295,7 @@ def wholesale_page():
 </form>
 </div></section>"""
     return page("Wholesale", body,
-                "Stock ELMNT Earth: Palo Santo incense hand pressed in Peru, and Palo Santo Aura Mist. Request the wholesale price list.", "/wholesale/", current="/wholesale/")
+                "Stock ELMNT Earth: Palo Santo incense hand pressed in Peru, and Palo Santo Spray. Request the wholesale price list.", "/wholesale/", current="/wholesale/")
 
 
 def content_page(f):
