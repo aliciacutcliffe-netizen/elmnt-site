@@ -324,6 +324,7 @@
  },
  {
   "h": "inti-001",
+  "hide": true,
   "t": "INTI 001 Incense Holder",
   "cat": "inti",
   "p": 49.0,
@@ -364,6 +365,7 @@
  },
  {
   "h": "inti-004",
+  "hide": true,
   "t": "INTI 004 Chakana Incense Holder",
   "cat": "inti",
   "p": 29.95,
@@ -404,6 +406,7 @@
  },
  {
   "h": "inti-006-handmade-chakana-incense-holder",
+  "hide": true,
   "t": "INTI 006 Chakana Incense Holder",
   "cat": "inti",
   "p": 24.95,
@@ -424,6 +427,7 @@
  },
  {
   "h": "inti-007",
+  "hide": true,
   "t": "INTI 007 Incense Holder",
   "cat": "inti",
   "p": 34.95,
@@ -444,6 +448,7 @@
  },
  {
   "h": "inti-008",
+  "hide": true,
   "t": "INTI 008 Incense Holder",
   "cat": "inti",
   "p": 49.95,
@@ -464,6 +469,7 @@
  },
  {
   "h": "inti-009",
+  "hide": true,
   "t": "INTI 009 Chakana Incense Holder",
   "cat": "inti",
   "p": 24.95,
@@ -484,6 +490,7 @@
  },
  {
   "h": "inti-011",
+  "hide": true,
   "t": "INTI 011 Chakana Incense Holder",
   "cat": "inti",
   "p": 24.95,
@@ -504,6 +511,7 @@
  },
  {
   "h": "inti-013",
+  "hide": true,
   "t": "INTI 013 Incense Holder",
   "cat": "inti",
   "p": 29.95,
@@ -524,6 +532,7 @@
  },
  {
   "h": "inti-014",
+  "hide": true,
   "t": "INTI 014 Incense Holder",
   "cat": "inti",
   "p": 24.95,
@@ -544,6 +553,7 @@
  },
  {
   "h": "inti-016",
+  "hide": true,
   "t": "INTI 016 Chakana Incense Holder",
   "cat": "inti",
   "p": 29.95,
@@ -564,6 +574,7 @@
  },
  {
   "h": "inti-017",
+  "hide": true,
   "t": "INTI 017 Incense Holder",
   "cat": "inti",
   "p": 29.95,
@@ -584,6 +595,7 @@
  },
  {
   "h": "inti-018",
+  "hide": true,
   "t": "INTI 018 Incense Holder",
   "cat": "inti",
   "p": 29.95,
